@@ -1,0 +1,114 @@
+/* Waitless design tokens.
+   Palette comes from the logo: midnight navy, teal, mist grey.
+   Every text colour pair below meets WCAG AA (4.5:1) on its intended surface. */
+
+:root {
+  /* Ink */
+  --ink: #0f1b2d;        /* primary text, 16.9:1 on white */
+  --ink-2: #344054;      /* secondary text, 10.4:1 */
+  --ink-3: #56657a;      /* muted text, 5.9:1 */
+
+  /* Surfaces */
+  --ground: #edf1f5;
+  --surface: #ffffff;
+  --surface-2: #f6f8fa;
+  --line: #d5dce3;
+  --line-strong: #b6c2d1;
+
+  /* Brand */
+  --navy: #0f1b2d;
+  --navy-2: #1a2a40;
+  --teal: #0b7f7b;        /* teal text/fills on light, 4.9:1 on white */
+  --teal-bright: #2dd4bf; /* teal on navy */
+  --teal-wash: #e2f3f1;
+
+  /* Status */
+  --amber: #a15c07;
+  --amber-wash: #fdf1df;
+  --red: #b42318;
+  --red-wash: #fdecea;
+  --blue: #1d4ed8;
+  --blue-wash: #e7eefc;
+
+  /* Buttons */
+  --primary-bg: var(--navy);
+  --primary-fg: #ffffff;
+  --primary-hover: #22344d;
+  --accent-bg: var(--teal-bright);
+  --accent-fg: var(--navy);
+
+  /* Logo */
+  --mark-ink: var(--navy);
+  --mark-lane: #d5dce3;
+  --mark-lane-dark: #2a3d56;
+  --mark-accent: var(--teal);
+
+  /* Type */
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Scale (1.25 ratio from 16px) */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-4xl: 3.815rem;
+
+  /* Space & shape. Radii follow hierarchy: big containers round more than controls. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --r-control: 10px;
+  --r-panel: 18px;
+  --r-hero: 28px;
+  --r-pill: 999px;
+
+  --shadow-lift: 0 1px 2px rgb(15 27 45 / 0.06), 0 8px 24px -12px rgb(15 27 45 / 0.18);
+  --focus: 0 0 0 3px var(--surface), 0 0 0 5px var(--teal);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --page-max: 1180px;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --ink: #e9eef4;
+  --ink-2: #c3ccd8;
+  --ink-3: #98a6b8;
+
+  --ground: #0a1420;
+  --surface: #111f31;
+  --surface-2: #0d1928;
+  --line: #24364d;
+  --line-strong: #34496a;
+
+  --teal: #2dd4bf;
+  --teal-wash: #0e3533;
+
+  --amber: #f5b544;
+  --amber-wash: #3a2a0c;
+  --red: #ff8a80;
+  --red-wash: #3d1713;
+  --blue: #8db1ff;
+  --blue-wash: #16264a;
+
+  --primary-bg: #e9eef4;
+  --primary-fg: #0f1b2d;
+  --primary-hover: #ffffff;
+
+  --mark-ink: #e9eef4;
+  --mark-lane: #2a3d56;
+  --mark-accent: var(--teal-bright);
+
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -14px rgb(0 0 0 / 0.6);
+
+  color-scheme: dark;
+}
