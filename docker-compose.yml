@@ -1,0 +1,44 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: waitless
+      MYSQL_DATABASE: waitless
+    ports:
+      - "3307:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./server/src/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pwaitless"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build: ./server
+    environment:
+      PORT: 5000
+      CLIENT_URL: http://localhost:5173
+      JWT_SECRET: docker-dev-secret-change-me
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: waitless
+      DB_NAME: waitless
+      TZ: Asia/Kolkata
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    # Seed demo data on first start only, then run the API
+    command: sh -c "node src/db/seed.js --if-empty && npm start"
+
+  web:
+    build: ./client
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  db-data:
